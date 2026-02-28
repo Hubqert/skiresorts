@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estonia Ski | Suusatamine Eestis</title>
+  <meta name="description" content="Complete guide to skiing in Estonia. Compare resort prices, trail info, lift passes, equipment rental, and lessons across all Estonian ski destinations.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+  
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+  
+  <!-- Language Selector -->
+  <div class="lang-selector">
+    <button class="lang-btn active" data-lang="et">ET</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="ru">RU</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">⛷️</span>
+        <span class="logo-text">ESTONIA SKI</span>
+      </a>
+      
+      <div class="nav-links">
+        <a href="#resorts" class="nav-link" data-i18n="nav.resorts">Kuurordid</a>
+        <a href="#pricing" class="nav-link" data-i18n="nav.prices">Hinnad</a>
+        <a href="#compare" class="nav-link" data-i18n="nav.compare">Võrdle</a>
+        <a href="#tips" class="nav-link" data-i18n="nav.tips">Nõuanded</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-background">
+      <div class="hero-gradient"></div>
+      <div class="hero-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+    </div>
+    
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span data-i18n="hero.season">Talv 2025-2026</span>
+      </div>
+      
+      <h1 class="hero-title">
+        <span class="title-line" data-i18n="hero.title1">Suusatamine</span>
+        <span class="title-line accent" data-i18n="hero.title2">Eestis</span>
+      </h1>
+      
+      <p class="hero-subtitle" data-i18n="hero.subtitle">
+        Sinu täielik juhend suusatamiseks Eestis. Leia parimad kuurordid, võrrelda piletihindu, rajateavet, varustuse renti ja tunde - kõik ühes kohas.
+      </p>
+      
+      <div class="hero-cta-group">
+        <a href="#resorts" class="btn btn-primary">
+          <span data-i18n="hero.explore">Uuri Kuurorde</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#pricing" class="btn btn-secondary">
+          <span data-i18n="hero.prices">Vaata Hindu</span>
+        </a>
+      </div>
+      
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">6</span>
+          <span class="stat-label" data-i18n="hero.stats.resorts">Kuurorti</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">50+km</span>
+          <span class="stat-label" data-i18n="hero.stats.trails">Radasid</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">€25</span>
+          <span class="stat-label" data-i18n="hero.stats.from">Alates päevapiletist</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-scroll-indicator">
+      <span data-i18n="hero.scroll">Kerimi avastamiseks</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Quick Info Section -->
+  <section class="value" id="quick-info">
+    <div class="container">
+      <div class="value-header">
+        <span class="section-tag" data-i18n="essentials.title">Oluline</span>
+        <h2 class="section-title">
+          <span data-i18n="essentials.subtitle1">Suusatamine</span><br>
+          <span class="accent" data-i18n="essentials.subtitle2">Nagu kohalik.</span>
+        </h2>
+      </div>
+      
+      <div class="value-grid">
+        <div class="value-card" data-tilt>
+          <div class="value-icon">⛷️</div>
+          <h3 data-i18n="essentials.bestTime.title">Parim aeg suusatamiseks</h3>
+          <p data-i18n="essentials.bestTime.text">Eesti suusahooaeg kestab detsembrist märtsini. Parimad tingimused on tavaliselt jaanuaris-veebruaris.</p>
+        </div>
+        
+        <div class="value-card" data-tilt>
+          <div class="value-icon">💰</div>
+          <h3 data-i18n="essentials.budget.title">Taskukohane</h3>
+          <p data-i18n="essentials.budget.text">Eesti pakub kõige odavamat suusatamist Euroopas. Päevapiletid algavad €25, rent €15, tunnid €30.</p>
+        </div>
+        
+        <div class="value-card" data-tilt>
+          <div class="value-icon">🚗</div>
+          <h3 data-i18n="essentials.access.title">Lihtne ligipääs</h3>
+          <p data-i18n="essentials.access.text">Kõik suuremad kuurordid asuvad 2-3 tunni autosõidu kaugusel Tallinnast. Piiramatud liftijad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resorts Section -->
+  <section class="resorts" id="resorts">
+    <div class="container">
+      <div class="mountains-header">
+        <span class="section-tag" data-i18n="resorts.title">Kõik Kuurordid</span>
+        <h2 class="section-title">
+          <span data-i18n="resorts.subtitle1">Leia Oma</span><br>
+          <span class="accent" data-i18n="resorts.subtitle2">Perfektne Kuurort.</span>
+        </h2>
+      </div>
+      
+      <div class="resorts-grid">
+        <!-- Resort 1: Otepää -->
+        <div class="resort-card" data-resort>
+          <div class="resort-header">
+            <div class="resort-badge beginner" data-i18n="resort.badge.beginner">Algajatele</div>
+            <h3 class="resort-name">Otepää Suusakuurort</h3>
+            <p class="resort-location">📍 Otepää, Valga maakond • ~3h Tallinnast</p>
+          </div>
+          
+          <div class="resort-info">
+            <div class="resort-stats-row">
+              <div class="r-stat">
+                <span class="r-stat-value">18 km</span>
+                <span class="r-stat-label" data-i18n="resort.stats.trails">Radasid</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">12</span>
+                <span class="r-stat-label" data-i18n="resort.stats.lifts">Tõstuke</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">301m</span>
+                <span class="r-stat-label" data-i18n="resort.stats.elevation">Kõrgus</span>
+              </div>
+            </div>
+            
+            <div class="resort-difficulty">
+              <span class="diff-label" data-i18n="resort.stats.difficulty">Raskus:</span>
+              <div class="diff-bars">
+                <span class="diff-bar active"></span>
+                <span class="diff-bar active"></span>
+                <span class="diff-bar"></span>
+              </div>
+              <span class="diff-text" data-i18n="resort.difficulty.easy">Kerge-Keskmine</span>
+            </div>
+            
+            <div class="resort-features">
+              <span class="feature-tag">🎿 Alpine Suusatamine</span>
+              <span class="feature-tag">🌙 Öine Suusatamine</span>
+              <span class="feature-tag">👶 Lasteala</span>
+              <span class="feature-tag">⛷️ Suusakool</span>
+            </div>
+          </div>
+          
+          <div class="resort-pricing">
+            <h4>2025-26 Hinnad</h4>
+            <div class="price-row">
+              <span data-i18n="resort.price.day">Päevapilet</span>
+              <span class="price-value">€28</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.halfDay">Pool päeva</span>
+              <span class="price-value">€18</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.rent">Varustuse rent</span>
+              <span class="price-value">€18</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.lesson">Tund (1h)</span>
+              <span class="price-value">€35</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Resort 2: Kääriku -->
+        <div class="resort-card" data-resort>
+          <div class="resort-header">
+            <div class="resort-badge intermediate" data-i18n="resort.badge.intermediate">Edasijõudnutele</div>
+            <h3 class="resort-name">Kääriku Spordikeskus</h3>
+            <p class="resort-location">📍 Otepää, Valga maakond • ~3h Tallinnast</p>
+          </div>
+          
+          <div class="resort-info">
+            <div class="resort-stats-row">
+              <div class="r-stat">
+                <span class="r-stat-value">12 km</span>
+                <span class="r-stat-label" data-i18n="resort.stats.trails">Radasid</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">6</span>
+                <span class="r-stat-label" data-i18n="resort.stats.lifts">Tõstuke</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">215m</span>
+                <span class="r-stat-label" data-i18n="resort.stats.elevation">Kõrgus</span>
+              </div>
+            </div>
+            
+            <div class="resort-difficulty">
+              <span class="diff-label" data-i18n="resort.stats.difficulty">Raskus:</span>
+              <div class="diff-bars">
+                <span class="diff-bar active"></span>
+                <span class="diff-bar active"></span>
+                <span class="diff-bar active"></span>
+              </div>
+              <span class="diff-text" data-i18n="resort.difficulty.all">Kõik tasemed</span>
+            </div>
+            
+            <div class="resort-features">
+              <span class="feature-tag">⛷️ Alpine Suusatamine</span>
+              <span class="feature-tag">🌲 Off-Piste</span>
+              <span class="feature-tag">🏃 XC Rajad</span>
+              <span class="feature-tag">🛷 Tubing</span>
+            </div>
+          </div>
+          
+          <div class="resort-pricing">
+            <h4>2025-26 Hinnad</h4>
+            <div class="price-row">
+              <span data-i18n="resort.price.day">Päevapilet</span>
+              <span class="price-value">€25</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.halfDay">Pool päeva</span>
+              <span class="price-value">€16</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.rent">Varustuse rent</span>
+              <span class="price-value">€15</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.lesson">Tund (1h)</span>
+              <span class="price-value">€30</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Resort 3: Tehvandi -->
+        <div class="resort-card" data-resort>
+          <div class="resort-header">
+            <div class="resort-badge advanced" data-i18n="resort.badge.advanced">XC & Laskesuusatamine</div>
+            <h3 class="resort-name">Tehvandi Spordikeskus</h3>
+            <p class="resort-location">📍 Otepää, Valga maakond • ~3h Tallinnast</p>
+          </div>
+          
+          <div class="resort-info">
+            <div class="resort-stats-row">
+              <div class="r-stat">
+                <span class="r-stat-value">25 km</span>
+                <span class="r-stat-label">XC Rajad</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">4</span>
+                <span class="r-stat-label">Staadioni</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">285m</span>
+                <span class="r-stat-label" data-i18n="resort.stats.elevation">Kõrgus</span>
+              </div>
+            </div>
+            
+            <div class="resort-difficulty">
+              <span class="diff-label">Tüüp:</span>
+              <div class="diff-bars">
+                <span class="diff-bar active"></span>
+                <span class="diff-bar active"></span>
+                <span class="diff-bar active"></span>
+              </div>
+              <span class="diff-text">Suusatamine</span>
+            </div>
+            
+            <div class="resort-features">
+              <span class="feature-tag">🏃 Suusatamine</span>
+              <span class="feature-tag">🔫 Laskesuusatamine</span>
+              <span class="feature-tag">🎯 Lasketiir</span>
+              <span class="feature-tag">🏋️ Treeningkeskus</span>
+            </div>
+          </div>
+          
+          <div class="resort-pricing">
+            <h4>2025-26 Hinnad</h4>
+            <div class="price-row">
+              <span data-i18n="resort.price.day">Päevapilet</span>
+              <span class="price-value">€15</span>
+            </div>
+            <div class="price-row">
+              <span>XC Rajad</span>
+              <span class="price-value">€10</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.rent">Varustuse rent</span>
+              <span class="price-value">€12</span>
+            </div>
+            <div class="price-row">
+              <span>Laskesuusatamine</span>
+              <span class="price-value">€25</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Resort 4: Tartu -->
+        <div class="resort-card" data-resort>
+          <div class="resort-header">
+            <div class="resort-badge unique" data-i18n="resort.badge.unique">Kordumatu</div>
+            <h3 class="resort-name">Tartu Suulahkmägi</h3>
+            <p class="resort-location">📍 Tartu • ~2.5h Tallinnast</p>
+          </div>
+          
+          <div class="resort-info">
+            <div class="resort-stats-row">
+              <div class="r-stat">
+                <span class="r-stat-value">K125</span>
+                <span class="r-stat-label">Mäe Suurus</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">3</span>
+                <span class="r-stat-label">Hüpped</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">70m</span>
+                <span class="r-stat-label">Kõrgus</span>
+              </div>
+            </div>
+            
+            <div class="resort-difficulty">
+              <span class="diff-label">Tüüp:</span>
+              <div class="diff-bars">
+                <span class="diff-bar"></span>
+                <span class="diff-bar"></span>
+                <span class="diff-bar active"></span>
+              </div>
+              <span class="diff-text">Suulahkmägi</span>
+            </div>
+            
+            <div class="resort-features">
+              <span class="feature-tag">🎿 Hüppesuusatamine</span>
+              <span class="feature-tag">📚 Muuseum</span>
+              <span class="feature-tag">🎿 Nordic Combined</span>
+              <span class="feature-tag">🏛️ Ajalooline</span>
+            </div>
+          </div>
+          
+          <div class="resort-pricing">
+            <h4>2025-26 Hinnad</h4>
+            <div class="price-row">
+              <span>Külastus</span>
+              <span class="price-value">€8</span>
+            </div>
+            <div class="price-row">
+              <span>Muuseum</span>
+              <span class="price-value">€5</span>
+            </div>
+            <div class="price-row">
+              <span>Kombopilet</span>
+              <span class="price-value">€12</span>
+            </div>
+            <div class="price-row">
+              <span>Grupituur</span>
+              <span class="price-value">€50</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Resort 5: Kutaste -->
+        <div class="resort-card" data-resort>
+          <div class="resort-header">
+            <div class="resort-badge beginner" data-i18n="resort.badge.family">Pere Sõbralik</div>
+            <h3 class="resort-name">Kutaste Suusalas</h3>
+            <p class="resort-location">📍 Võru maakond • ~4h Tallinnast</p>
+          </div>
+          
+          <div class="resort-info">
+            <div class="resort-stats-row">
+              <div class="r-stat">
+                <span class="r-stat-value">5 km</span>
+                <span class="r-stat-label" data-i18n="resort.stats.trails">Radasid</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">3</span>
+                <span class="r-stat-label" data-i18n="resort.stats.lifts">Tõstuke</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">120m</span>
+                <span class="r-stat-label" data-i18n="resort.stats.elevation">Kõrgus</span>
+              </div>
+            </div>
+            
+            <div class="resort-difficulty">
+              <span class="diff-label" data-i18n="resort.stats.difficulty">Raskus:</span>
+              <div class="diff-bars">
+                <span class="diff-bar active"></span>
+                <span class="diff-bar"></span>
+                <span class="diff-bar"></span>
+              </div>
+              <span class="diff-text" data-i18n="resort.difficulty.beginner">Algaja</span>
+            </div>
+            
+            <div class="resort-features">
+              <span class="feature-tag">👶 Lasteala</span>
+              <span class="feature-tag">🎿 Algajate Rajad</span>
+              <span class="feature-tag">🍔 Kohvik</span>
+              <span class="feature-tag">🅿️ Tasuta Parkimine</span>
+            </div>
+          </div>
+          
+          <div class="resort-pricing">
+            <h4>2025-26 Hinnad</h4>
+            <div class="price-row">
+              <span data-i18n="resort.price.day">Päevapilet</span>
+              <span class="price-value">€18</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.halfDay">Pool päeva</span>
+              <span class="price-value">€12</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.rent">Varustuse rent</span>
+              <span class="price-value">€12</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.lesson">Tund (1h)</span>
+              <span class="price-value">€25</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Resort 6: Pühajärve -->
+        <div class="resort-card" data-resort>
+          <div class="resort-header">
+            <div class="resort-badge intermediate" data-i18n="resort.badge.scenery">Panoraamvaated</div>
+            <h3 class="resort-name">Pühajärve Suusamägi</h3>
+            <p class="resort-location">📍 Otepää, Valga maakond • ~3h Tallinnast</p>
+          </div>
+          
+          <div class="resort-info">
+            <div class="resort-stats-row">
+              <div class="r-stat">
+                <span class="r-stat-value">3 km</span>
+                <span class="r-stat-label" data-i18n="resort.stats.trails">Radasid</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">2</span>
+                <span class="r-stat-label" data-i18n="resort.stats.lifts">Tõstuke</span>
+              </div>
+              <div class="r-stat">
+                <span class="r-stat-value">180m</span>
+                <span class="r-stat-label" data-i18n="resort.stats.elevation">Kõrgus</span>
+              </div>
+            </div>
+            
+            <div class="resort-difficulty">
+              <span class="diff-label" data-i18n="resort.stats.difficulty">Raskus:</span>
+              <div class="diff-bars">
+                <span class="diff-bar active"></span>
+                <span class="diff-bar active"></span>
+                <span class="diff-bar"></span>
+              </div>
+              <span class="diff-text" data-i18n="resort.difficulty.easy">Kerge-Keskmine</span>
+            </div>
+            
+            <div class="resort-features">
+              <span class="feature-tag">🏨 Lähedal Hotellid</span>
+              <span class="feature-tag">🍽️ Restoran</span>
+              <span class="feature-tag">🛖 Saun</span>
+              <span class="feature-tag">🌄 Järvevaated</span>
+            </div>
+          </div>
+          
+          <div class="resort-pricing">
+            <h4>2025-26 Hinnad</h4>
+            <div class="price-row">
+              <span data-i18n="resort.price.day">Päevapilet</span>
+              <span class="price-value">€20</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.halfDay">Pool päeva</span>
+              <span class="price-value">€14</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.rent">Varustuse rent</span>
+              <span class="price-value">€14</span>
+            </div>
+            <div class="price-row">
+              <span data-i18n="resort.price.lesson">Tund (1h)</span>
+              <span class="price-value">€28</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price Comparison -->
+  <section class="pricing" id="compare">
+    <div class="container">
+      <div class="pricing-header">
+        <span class="section-tag" data-i18n="compare.title">Võrdle</span>
+        <h2 class="section-title">
+          <span data-i18n="compare.subtitle1">Pileti</span><br>
+          <span class="accent" data-i18n="compare.subtitle2">Võrdlus.</span>
+        </h2>
+      </div>
+      
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th data-i18n="compare.table.resort">Kuurort</th>
+              <th data-i18n="compare.table.day">Päev</th>
+              <th data-i18n="compare.table.halfDay">Pool päeva</th>
+              <th data-i18n="compare.table.evening">Õhtu</th>
+              <th data-i18n="compare.table.weekly">Nädal</th>
+              <th data-i18n="compare.table.season">Hooaeg</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="resort-name-cell">Otepää</td>
+              <td>€28</td>
+              <td>€18</td>
+              <td>€15</td>
+              <td>€140</td>
+              <td>€350</td>
+            </tr>
+            <tr>
+              <td class="resort-name-cell">Kääriku</td>
+              <td>€25</td>
+              <td>€16</td>
+              <td>€12</td>
+              <td>€120</td>
+              <td>€300</td>
+            </tr>
+            <tr>
+              <td class="resort-name-cell">Tehvandi (XC)</td>
+              <td>€15</td>
+              <td>€10</td>
+              <td>—</td>
+              <td>€70</td>
+              <td>€180</td>
+            </tr>
+            <tr>
+              <td class="resort-name-cell">Kutaste</td>
+              <td>€18</td>
+              <td>€12</td>
+              <td>—</td>
+              <td>€85</td>
+              <td>€220</td>
+            </tr>
+            <tr>
+              <td class="resort-name-cell">Pühajärve</td>
+              <td>€20</td>
+              <td>€14</td>
+              <td>€10</td>
+              <td>€95</td>
+              <td>€250</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <p class="table-note" data-i18n="compare.note">* Hinnad on täiskasvanutele. Lapsed (alla 12) saavad 50% soodustust. Üliõpilased ja pensionärid 20% soodustust ID-ga.</p>
+    </div>
+  </section>
+
+  <!-- Equipment & Lessons -->
+  <section class="features" id="pricing">
+    <div class="container">
+      <div class="features-header">
+        <span class="section-tag" data-i18n="equipment.title">Kulud</span>
+        <h2 class="section-title">
+          <span data-i18n="equipment.subtitle1">Varustus</span><br>
+          <span class="accent" data-i18n="equipment.subtitle2">& Tunnid.</span>
+        </h2>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card" data-feature>
+          <div class="feature-visual">
+            <div class="feature-glow"></div>
+          </div>
+          <div class="feature-content">
+            <span class="feature-number">01</span>
+            <h3 data-i18n="equipment.rent.title">Varustuse Rent</h3>
+            <p data-i18n="equipment.rent.text">Täis komplekt (suusad, saapad, kepid, kiiver): €15-18/päev. Üksikud asjad €5-st. Broneeri veebis 10% soodustusega.</p>
+            <div class="feature-price">
+              <span class="price-tag">Alates €15</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="feature-card" data-feature>
+          <div class="feature-visual">
+            <div class="feature-glow"></div>
+          </div>
+          <div class="feature-content">
+            <span class="feature-number">02</span>
+            <h3 data-i18n="equipment.lessons.title">Suusatunni</h3>
+            <p data-i18n="equipment.lessons.text">Grupitunnid (4-8 inimest): €25-30/tund. Eratunnid: €40-50/tund. Lastele alates €20/tund. Broneeri hooajaajal ette.</p>
+            <div class="feature-price">
+              <span class="price-tag">Alates €25</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="feature-card" data-feature>
+          <div class="feature-visual">
+            <div class="feature-glow"></div>
+          </div>
+          <div class="feature-content">
+            <span class="feature-number">03</span>
+            <h3 data-i18n="equipment.transport.title">Transport</h3>
+            <p data-i18n="equipment.transport.text">Ühistransport: €10-15 Tallinnast. Autorent: €30-50/päev. Ühine transport: €20/inimene. Isesõit - kõik kuurordid tasuta parkimisega.</p>
+            <div class="feature-price">
+              <span class="price-tag">Alates €10</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="feature-card" data-feature>
+          <div class="feature-visual">
+            <div class="feature-glow"></div>
+          </div>
+          <div class="feature-content">
+            <span class="feature-number">04</span>
+            <h3 data-i18n="equipment.accommodation.title">Majutus</h3>
+            <p data-i18n="equipment.accommodation.text">Budget hostell: €20-30/öö. Keskklassi hotell: €60-100/öö. Puhkemökud: €80-150/öö. Otepää pakub parimaid võimalusi.</p>
+            <div class="feature-price">
+              <span class="price-tag">Alates €20</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="testimonials" id="tips">
+    <div class="container">
+      <div class="testimonials-header">
+        <span class="section-tag" data-i18n="tips.title">Nõuanded</span>
+        <h2 class="section-title">
+          <span data-i18n="tips.subtitle1">Suusatamine</span><br>
+          <span class="accent" data-i18n="tips.subtitle2">Targalt.</span>
+        </h2>
+      </div>
+      
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">💡</div>
+          <h3 data-i18n="tips.tip1.title">Parim Väärtus: Kääriku</h3>
+          <p data-i18n="tips.tip1.text">Väldi rahvahulki Otepää ja mine Kääriku. Sama kvaliteediga nõlvad, madalamad hinded ja parem lumekindlus. Metsarajad on legendilised.</p>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">📅</div>
+          <h3 data-i18n="tips.tip2.title">Ajastus on Kõik</h3>
+          <p data-i18n="tips.tip2.text">Nädalavahetused on kõige rahvarohkemad. Mine nädala keskel tühjade nõlvade jaoks. Januar on parim lumi. Õhtune suusatamine on odav ja imeline.</p>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">🎒</div>
+          <h3 data-i18n="tips.tip3.title">Too Oma Varustus</h3>
+          <p data-i18n="tips.tip3.text">Kui suusatad regulaarselt, too kaasa oma varustus. Lennufirmad lubavad ühte suusakotti tasuta spordivarustuse lisatasu eest.</p>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">🌙</div>
+          <h3 data-i18n="tips.tip4.title">Proovi Öist Suusatamist</h3>
+          <p data-i18n="tips.tip4.text">Otepää pakub valgustatud suusatamist kella 21-ni. See on odavam kui päevapiletid ja atmosfäär on uskumatu. Sobib pärast tööd.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta" id="contact">
+    <div class="cta-background">
+      <div class="cta-orb"></div>
+      <div class="cta-orb alt"></div>
+    </div>
+    <div class="container">
+      <div class="cta-content">
+        <span class="section-tag light" data-i18n="newsletter.tag">Ole Kursis</span>
+        <h2 class="cta-title">
+          <span data-i18n="newsletter.title1">Viimased</span><br>
+          <span class="accent" data-i18n="newsletter.title2">Hinnad & Olud.</span>
+        </h2>
+        <p class="cta-text" data-i18n="newsletter.text">
+          Telli hooajalistele uuendustele lumeolude, hinnaämuenduste ja eripakkumiste kohta Eesti suusakuurortides.
+        </p>
+        <form class="cta-form" id="newsletter-form">
+          <div class="form-group">
+            <input type="email" placeholder="Sisesta oma email" required aria-label="Email address">
+            <button type="submit" class="btn btn-primary">
+              <span data-i18n="newsletter.btn">Telli</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+        <p class="cta-note" data-i18n="newsletter.note">Liitunud 1200+ suusatajaga</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <span class="logo-icon">⛷️</span>
+            <span class="logo-text">ESTONIA SKI</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">Sinu täielik juhend suusatamiseks Eestis. Kõik hinnad, rajad ja nõuanded ühes kohas.</p>
+        </div>
+        
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4 data-i18n="footer.col1.title">Kuurordid</h4>
+            <a href="#resorts">Otepää</a>
+            <a href="#resorts">Kääriku</a>
+            <a href="#resorts">Tehvandi</a>
+            <a href="#resorts">Kutaste</a>
+            <a href="#resorts">Pühajärve</a>
+          </div>
+          
+          <div class="footer-col">
+            <h4 data-i18n="footer.col2.title">Info</h4>
+            <a href="#pricing" data-i18n="nav.prices">Hinnad</a>
+            <a href="#pricing">Varustus</a>
+            <a href="#tips">Nõuanded</a>
+            <a href="#compare">Võrdle</a>
+          </div>
+          
+          <div class="footer-col">
+            <h4 data-i18n="footer.col3.title">Kontakt</h4>
+            <a href="#">Saada Meil</a>
+            <a href="#">Lisa Kuurort</a>
+            <a href="#">Reklaami</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 EstoniaSki.info. Hinnad võivad muutuda. Kontrolli alati kuurortide veebisaite.</p>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer.privacy">Privaatsus</a>
+          <a href="#" data-i18n="footer.terms">Tingimused</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
